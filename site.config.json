@@ -1,6 +1,6 @@
 {
   "_not": "Burayı kendi bilgilerinizle doldurun, sonra `node scripts/build.mjs` çalıştırın. Boş/placeholder alanlar SEO şemasına (JSON-LD) eklenmez.",
-  "siteUrl": "https://www.sadecesigorta.com",
+  "siteUrl": "https://sadecesigortam.com",
   "siteUrlIsPlaceholder": false,
   "brand": "SadeceSigorta",
   "phoneDisplay": "0545 321 81 16",

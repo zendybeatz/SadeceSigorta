@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /scripts/
 
-Sitemap: https://www.sadecesigorta.com/sitemap.xml
+Sitemap: https://sadecesigortam.com/sitemap.xml
