@@ -84,7 +84,7 @@ export const content = {
       scroll: 'Kaydır',
       marqueeTitle: 'Birlikte çalıştığımız 24 sigorta şirketi',
       productsTitle: 'Ne sigortalatmak istiyorsunuz?',
-      productsLead: 'Dört ana branşta teklif topluyoruz. Birini seçin, bilgilerinizi bırakın; geri dönüş bizden.',
+      productsLead: 'Trafik, kasko, DASK, konut ve sağlık dahil birçok branşta teklif topluyoruz. Birini seçin, bilgilerinizi bırakın; geri dönüş bizden.',
       stepsTitle: 'Teklif almak üç adım',
       steps: [
         { t: 'Sigorta türünü seçin', d: 'DASK, iş yeri, trafik veya kasko. Formda yalnızca o branşa ait birkaç soru var.' },
@@ -235,7 +235,7 @@ export const content = {
       scroll: 'Scroll',
       marqueeTitle: 'The 24 insurers we work with',
       productsTitle: 'What would you like to insure?',
-      productsLead: 'We gather quotes in four main lines. Pick one, leave your details, and we will get back to you.',
+      productsLead: 'We gather quotes across many lines, including traffic, kasko, DASK, home and health. Pick one, leave your details, and we will get back to you.',
       stepsTitle: 'Getting a quote takes three steps',
       steps: [
         { t: 'Choose the insurance type', d: 'DASK, business, traffic or comprehensive. The form only asks a few questions for that line.' },
