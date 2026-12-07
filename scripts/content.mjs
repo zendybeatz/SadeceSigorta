@@ -72,7 +72,7 @@ export const content = {
     locale: 'tr_TR', htmlLang: 'tr', dir: 'ltr', label: 'Türkçe', short: 'TR',
     slugs: { home: '', dask: 'dask-sigortasi', isyeri: 'isyeri-sigortasi', arac: 'arac-sigortasi', kasko: 'kasko-sigortasi', teklif: 'teklif-al' },
     tagline: 'Bir telefon uzağınızda!',
-    nav: { home: 'Ana sayfa', dask: 'DASK', isyeri: 'İş Yeri', arac: 'Araç', kasko: 'Kasko', teklif: 'Teklif Al', menu: 'Menüyü aç', close: 'Kapat', skip: 'İçeriğe geç', lang: 'Dil' },
+    nav: { home: 'Ana sayfa', dask: 'DASK', isyeri: 'İş Yeri', arac: 'Trafik', kasko: 'Kasko', teklif: 'Teklif Al', menu: 'Menüyü aç', close: 'Kapat', skip: 'İçeriğe geç', lang: 'Dil' },
     cta: { quote: 'Ücretsiz teklif al', call: 'Hemen ara', wa: 'WhatsApp ile yaz', more: 'İncele', all: 'Tüm sigorta türleri' },
     home: {
       title: 'SadeceSigorta | En Uygun Sigorta Teklifi: Trafik, Kasko, DASK, Konut, Sağlık',
@@ -173,7 +173,7 @@ export const content = {
         ],
       },
       arac: {
-        name: 'Araç', icon: 'car', scene: 'car', short: 'Trafik Sigortası', cardLead: 'Zorunlu trafik sigortasını dakikalar içinde yenileyin.',
+        name: 'Trafik', icon: 'car', scene: 'car', short: 'Trafik Sigortası', cardLead: 'Zorunlu trafik sigortasını dakikalar içinde yenileyin.',
         title: 'Trafik Sigortası Fiyat Teklifi | Zorunlu Araç Sigortası | SadeceSigorta',
         desc: 'Zorunlu trafik sigortası için plakanızla hızlı teklif alın. 24 sigorta şirketi arasından karşılaştırmalı fiyat, yenileme hatırlatması.',
         eyebrow: 'Zorunlu trafik sigortası', h1: 'Trafik sigortanız bitmeden haberiniz olsun.',
@@ -223,7 +223,7 @@ export const content = {
     locale: 'en_US', htmlLang: 'en', dir: 'ltr', label: 'English', short: 'EN',
     slugs: { home: '', dask: 'earthquake-insurance-dask', isyeri: 'business-insurance', arac: 'traffic-insurance', kasko: 'comprehensive-car-insurance', teklif: 'get-a-quote' },
     tagline: 'Just one phone call away!',
-    nav: { home: 'Home', dask: 'DASK', isyeri: 'Business', arac: 'Vehicle', kasko: 'Comprehensive', teklif: 'Get a Quote', menu: 'Open menu', close: 'Close', skip: 'Skip to content', lang: 'Language' },
+    nav: { home: 'Home', dask: 'DASK', isyeri: 'Business', arac: 'Traffic', kasko: 'Comprehensive', teklif: 'Get a Quote', menu: 'Open menu', close: 'Close', skip: 'Skip to content', lang: 'Language' },
     cta: { quote: 'Get a free quote', call: 'Call now', wa: 'Message on WhatsApp', more: 'Explore', all: 'All insurance types' },
     home: {
       title: 'SadeceSigorta | Compare DASK, Business, Traffic & Comprehensive Car Insurance in Turkey',
@@ -324,7 +324,7 @@ export const content = {
         ],
       },
       arac: {
-        name: 'Vehicle', icon: 'car', scene: 'car', short: 'Traffic Insurance', cardLead: 'Renew compulsory traffic insurance in minutes.',
+        name: 'Traffic', icon: 'car', scene: 'car', short: 'Traffic Insurance', cardLead: 'Renew compulsory traffic insurance in minutes.',
         title: 'Traffic Insurance Quote in Turkey | Compulsory Car Insurance | SadeceSigorta',
         desc: 'Get a quick quote for compulsory traffic insurance with your plate number. Comparative prices from 24 insurers and renewal reminders.',
         eyebrow: 'Compulsory traffic insurance', h1: 'Know before your traffic insurance expires.',

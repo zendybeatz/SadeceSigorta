@@ -9,8 +9,11 @@ const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const E = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const J = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 const slugify = (s) => s.toLowerCase().replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const PRODUCTS = ['dask', 'isyeri', 'arac', 'kasko'];
-const ALL = [...PRODUCTS, ...extraKeys];
+// Sıra müşteri isteğine göre: Trafik, Kasko, DASK, Konut, Tamamlayıcı sağlık, Yabancı sağlık, İş yeri, İMM (+ diğerleri)
+const MAIN = ['arac', 'kasko', 'dask', 'konut', 'tamamlayici', 'yabanci', 'isyeri', 'imm'];
+const OTHERS = ['seyahat', 'kisa', 'yol'];
+const PRODUCTS = MAIN.slice(0, 4);
+const ALL = [...MAIN, ...OTHERS];
 const written = [];
 const out = (rel, data) => { const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, data); written.push(rel); };
 
@@ -130,8 +133,8 @@ function header(lang, key, base) {
   <div class="wrap bar">
     <a class="brand" href="${base}${pagePath(lang, 'home')}" aria-label="${E(t.a11y.logo)}"><img src="${base}assets/logo-lockup.png" alt="${E(cfg.brand + t.a11y.logoAlt)}" width="140" height="62"></a>
     <nav class="nav" id="nav" aria-label="${E(cfg.brand)}">
-      ${['dask', 'isyeri', 'arac', 'kasko'].map((k) => link(k, t.nav[k])).join('')}
-      <div class="dd"><button class="dd__b" type="button" aria-expanded="false" aria-haspopup="true">${E(t.nav.more)}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dd__m">${extraKeys.map((k) => link(k, t.products[k].short)).join('')}</div></div>
+      ${PRODUCTS.map((k) => link(k, t.nav[k])).join('')}
+      <div class="dd"><button class="dd__b" type="button" aria-expanded="false" aria-haspopup="true">${E(t.nav.more)}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="dd__m">${[...MAIN.slice(4), ...OTHERS].map((k) => link(k, t.products[k].short)).join('')}</div></div>
       ${link('sube', t.nav.sube)}
       <a class="nav__cta btn btn--sm" href="${base}${pagePath(lang, 'teklif')}">${E(t.nav.teklif)}</a>
     </nav>
@@ -212,7 +215,7 @@ ${header(lang, 'home', base)}
     <h1 class="display" data-split>${words(h.h1)}</h1>
     <p class="lead" data-hero>${E(h.lead)}</p>
     <div class="hero__cta" data-hero><a class="btn btn--lg" href="${base}${pagePath(lang, 'teklif')}" data-magnet>${E(t.cta.quote)}</a><a class="btn btn--ghost btn--lg" href="tel:${cfg.phoneTel}">${icon('phone')}${E(t.cta.call)}</a></div>
-    <ul class="chips" data-hero>${h.chips.map((c, i) => `<li><a href="${base}${pagePath(lang, PRODUCTS[i])}">${E(c)}</a></li>`).join('')}</ul>
+    <ul class="chips" data-hero>${PRODUCTS.map((p) => `<li><a href="${base}${pagePath(lang, p)}">${E(t.products[p].name)}</a></li>`).join('')}</ul>
   </div>
   ${quickForm(lang)}
   <a class="scroll-cue" href="#sirketler" aria-label="${E(h.scroll)}"><span>${E(h.scroll)}</span><i></i></a>
@@ -227,9 +230,9 @@ ${header(lang, 'home', base)}
   <div class="wrap">
     <div class="sec__head"><h2 class="h2">${E(h.productsTitle)}</h2><p class="sub">${E(h.productsLead)}</p></div>
     <div class="rows">
-      ${PRODUCTS.map((p) => `<a class="row" href="${base}${pagePath(lang, p)}"><span class="row__ic">${icon(t.products[p].icon)}</span><h3>${E(t.products[p].short)}</h3><p>${E(t.products[p].cardLead)}</p><span class="row__go">${E(t.cta.more)}</span></a>`).join('')}
+      ${MAIN.map((p) => `<a class="row" href="${base}${pagePath(lang, p)}"><span class="row__ic">${icon(t.products[p].icon)}</span><h3>${E(t.products[p].short)}</h3><p>${E(t.products[p].cardLead)}</p><span class="row__go">${E(t.cta.more)}</span></a>`).join('')}
     </div>
-    <div class="more"><h3 class="h3">${E(t.more.title)}</h3><p>${E(t.more.lead)}</p><div class="other__list">${extraKeys.map((x) => `<a href="${base}${pagePath(lang, x)}">${icon(t.products[x].icon)}${E(t.products[x].short)}</a>`).join('')}</div></div>
+    <div class="more"><h3 class="h3">${E(t.more.title)}</h3><p>${E(t.more.lead)}</p><div class="other__list">${OTHERS.map((x) => `<a href="${base}${pagePath(lang, x)}">${icon(t.products[x].icon)}${E(t.products[x].short)}</a>`).join('')}</div></div>
   </div>
 </section>
 

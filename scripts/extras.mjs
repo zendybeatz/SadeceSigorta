@@ -1,11 +1,11 @@
 // Ek sigorta türleri (not kağıdındaki liste). Aynı yapı: content.products ile birleştirilir.
-export const extraKeys = ['konut', 'imm', 'yabanci', 'seyahat', 'kisa', 'yol'];
+export const extraKeys = ['konut', 'imm', 'yabanci', 'seyahat', 'kisa', 'yol', 'tamamlayici'];
 
 const faqBase = (tr) => tr;
 export const extra = {
   tr: {
-    slugs: { konut: 'konut-sigortasi', imm: 'imm-sigortasi', yabanci: 'yabanci-saglik-sigortasi', seyahat: 'seyahat-saglik-sigortasi', kisa: 'kisa-sureli-trafik-sigortasi', yol: 'yol-yardim-paketi' },
-    nav: { konut: 'Konut', imm: 'İMM', yabanci: 'Yabancı Sağlık', seyahat: 'Seyahat Sağlık', kisa: 'Kısa Süreli Trafik', yol: 'Yol Yardım', more: 'Diğer sigortalar' },
+    slugs: { konut: 'konut-sigortasi', imm: 'imm-sigortasi', yabanci: 'yabanci-saglik-sigortasi', seyahat: 'seyahat-saglik-sigortasi', kisa: 'kisa-sureli-trafik-sigortasi', yol: 'yol-yardim-paketi', tamamlayici: 'tamamlayici-saglik-sigortasi' },
+    nav: { konut: 'Konut', imm: 'İMM', yabanci: 'Yabancı Sağlık', seyahat: 'Seyahat Sağlık', kisa: 'Kısa Süreli Trafik', yol: 'Yol Yardım', tamamlayici: 'Tamamlayıcı Sağlık', more: 'Diğer sigortalar' },
     products: {
       konut: {
         name: 'Konut', icon: 'house', scene: 'house', short: 'Konut Sigortası', cardLead: 'Evinizi ve eşyalarınızı yangın, su, hırsızlık gibi risklere karşı koruyun.',
@@ -133,6 +133,27 @@ export const extra = {
           { q: 'Yalnızca yol yardım paketi alınabilir mi?', a: 'Şirkete göre bağımsız paket ya da ek teminat olarak sunulabilir; uygun olanı sizin için araştırırız.' },
         ],
       },
+      tamamlayici: {
+        name: 'Tamamlayıcı Sağlık', icon: 'heart', scene: 'shield', short: 'Tamamlayıcı Sağlık Sigortası', cardLead: 'SGK kapsamındaki sağlık hizmetlerini özel sağlık kurumlarında tamamlayan sigorta.',
+        title: 'Tamamlayıcı Sağlık Sigortası (TSS) Teklifi | SadeceSigorta',
+        desc: 'Tamamlayıcı sağlık sigortası (TSS) ile SGK anlaşmalı özel hastanelerdeki fark ücretlerine karşı korunun. 24 şirketten karşılaştırmalı teklif alın.',
+        eyebrow: 'SGK’ya tamamlayıcı', h1: 'SGK’lıysanız özel hastanede tamamlayıcı sağlık güvencesi.',
+        lead: 'Tamamlayıcı sağlık sigortası (TSS), SGK kapsamındaki kişilerin anlaşmalı özel sağlık kurumlarında ödeyeceği fark ücretlerini poliçe şartlarına göre karşılar.',
+        coversTitle: 'Tamamlayıcı sağlık neleri kapsayabilir?',
+        covers: [
+          { t: 'Muayene ve tetkik', d: 'Poliçeye göre muayene, tahlil ve görüntüleme giderleri.' },
+          { t: 'Yatarak tedavi', d: 'Hastane yatışı ve ameliyat giderleri için teminat seçenekleri.' },
+          { t: 'Anlaşmalı kurumlar', d: 'Şirketin anlaşmalı olduğu özel hastane ve sağlık kurumları.' },
+          { t: 'Poliçe limitleri', d: 'Teminat ve limitler şirkete ve seçilen pakete göre değişir.' },
+        ],
+        whoTitle: 'Kimler için?',
+        who: ['SGK’lı çalışanlar ve aileleri', 'Özel hastane fark ücretinden kaçınmak isteyenler', 'Uygun fiyatlı sağlık güvencesi arayanlar', 'Kurumsal çalışan grupları'],
+        faq: [
+          { q: 'Tamamlayıcı sağlık sigortası kimler için?', a: 'SGK kapsamında olan kişiler için tasarlanmıştır. Uygunluk şartları şirkete göre değişir, bilgilerinizi alıp kontrol ederiz.' },
+          { q: 'Özel sağlık sigortasından farkı nedir?', a: 'TSS SGK’yı tamamlar ve genellikle anlaşmalı kurumlarda geçerlidir. Özel sağlık sigortası daha geniş teminat sunabilir. İhtiyacınıza göre ikisini birlikte karşılaştırırız.' },
+          { q: 'Hangi hastaneler geçerli?', a: 'Şirketin anlaşmalı kurumları poliçeye göre değişir. Teklif aşamasında listeyi birlikte kontrol ederiz.' },
+        ],
+      },
     },
     fields: {
       konut: [
@@ -164,6 +185,11 @@ export const extra = {
         { k: 'plaka', t: 'text', l: 'Plaka', req: 1 }, { k: 'marka', t: 'text', l: 'Marka / model' }, { k: 'yil', t: 'number', l: 'Model yılı' },
         { k: 'ek', t: 'check', l: 'İstediğiniz hizmetler', o: ['Çekici', 'Akü', 'Lastik', 'Yakıt', 'İkame araç', 'Konaklama'] },
       ],
+      tamamlayici: [
+        { k: 'yas', t: 'number', l: 'Yaş', req: 1 }, { k: 'kisi', t: 'number', l: 'Kaç kişi için?' },
+        { k: 'sgk', t: 'select', l: 'SGK’lı mısınız?', o: ['Evet', 'Hayır', 'Emin değilim'] },
+        { k: 'il', t: 'text', l: 'İl / ilçe' },
+      ],
     },
     hero: {
       title: 'En uygun sigorta teklifini alın',
@@ -173,8 +199,8 @@ export const extra = {
     more: { title: 'Diğer sigorta türleri', lead: 'Listede aradığınızı bulamadıysanız bize yazın; uygun poliçeyi araştıralım.' },
   },
   en: {
-    slugs: { konut: 'home-insurance', imm: 'imm-excess-liability-insurance', yabanci: 'foreigners-health-insurance', seyahat: 'travel-health-insurance', kisa: 'short-term-traffic-insurance', yol: 'roadside-assistance-package' },
-    nav: { konut: 'Home', imm: 'IMM', yabanci: 'Foreigners’ Health', seyahat: 'Travel Health', kisa: 'Short-term Traffic', yol: 'Roadside', more: 'More insurance' },
+    slugs: { konut: 'home-insurance', imm: 'imm-excess-liability-insurance', yabanci: 'foreigners-health-insurance', seyahat: 'travel-health-insurance', kisa: 'short-term-traffic-insurance', yol: 'roadside-assistance-package', tamamlayici: 'supplementary-health-insurance' },
+    nav: { konut: 'Home', imm: 'IMM', yabanci: 'Foreigners’ Health', seyahat: 'Travel Health', kisa: 'Short-term Traffic', yol: 'Roadside', tamamlayici: 'Supplementary Health', more: 'More insurance' },
     products: {
       konut: {
         name: 'Home', icon: 'house', scene: 'house', short: 'Home Insurance', cardLead: 'Protect your home and belongings against fire, water damage and theft.',
@@ -302,6 +328,27 @@ export const extra = {
           { q: 'Can I buy roadside only?', a: 'Depending on the insurer it may be standalone or an add-on; we will find out.' },
         ],
       },
+      tamamlayici: {
+        name: 'Supplementary Health', icon: 'heart', scene: 'shield', short: 'Supplementary Health Insurance', cardLead: 'Covers extra charges at private hospitals for people covered by SGK (public health insurance).',
+        title: 'Supplementary Health Insurance (TSS) Quote | SadeceSigorta',
+        desc: 'Supplementary health insurance (TSS) helps with extra charges at private hospitals contracted with SGK. Compare quotes from 24 insurers.',
+        eyebrow: 'Complements SGK', h1: 'Supplementary health cover if you are on SGK.',
+        lead: 'Supplementary health insurance (TSS) covers, under policy terms, the extra charges SGK-covered people pay at contracted private health institutions.',
+        coversTitle: 'What can it cover?',
+        covers: [
+          { t: 'Consultations and tests', d: 'Examinations, lab tests and imaging, depending on the policy.' },
+          { t: 'Inpatient care', d: 'Cover options for hospital stays and surgery.' },
+          { t: 'Contracted institutions', d: 'Private hospitals and clinics contracted by the insurer.' },
+          { t: 'Policy limits', d: 'Cover and limits vary by insurer and package.' },
+        ],
+        whoTitle: 'Who is it for?',
+        who: ['SGK-covered employees and families', 'People avoiding private hospital extra charges', 'Those wanting affordable health cover', 'Company employee groups'],
+        faq: [
+          { q: 'Who is it for?', a: 'People covered by SGK. Eligibility varies by insurer; we check with your details.' },
+          { q: 'How is it different from private health insurance?', a: 'TSS complements SGK and usually applies at contracted institutions. Private health insurance may be broader. We can compare both.' },
+          { q: 'Which hospitals apply?', a: 'The insurer’s contracted institutions vary by policy; we review the list during the quote.' },
+        ],
+      },
     },
     fields: {
       konut: [
@@ -332,6 +379,11 @@ export const extra = {
       yol: [
         { k: 'plaka', t: 'text', l: 'License plate', req: 1 }, { k: 'marka', t: 'text', l: 'Make / model' }, { k: 'yil', t: 'number', l: 'Model year' },
         { k: 'ek', t: 'check', l: 'Services you want', o: ['Towing', 'Battery', 'Tire', 'Fuel', 'Replacement car', 'Accommodation'] },
+      ],
+      tamamlayici: [
+        { k: 'yas', t: 'number', l: 'Age', req: 1 }, { k: 'kisi', t: 'number', l: 'Number of people' },
+        { k: 'sgk', t: 'select', l: 'Covered by SGK?', o: ['Yes', 'No', 'Not sure'] },
+        { k: 'il', t: 'text', l: 'City / district' },
       ],
     },
     hero: {
