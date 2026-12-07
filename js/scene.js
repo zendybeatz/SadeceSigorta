@@ -17,11 +17,11 @@ function makeEnv(renderer) {
 }
 
 const mats = () => ({
-  navy: new THREE.MeshPhysicalMaterial({ color: NAVY, metalness: .55, roughness: .22, clearcoat: 1, clearcoatRoughness: .15, envMapIntensity: 1.3 }),
+  navy: new THREE.MeshStandardMaterial({ color: NAVY, metalness: .55, roughness: .2, envMapIntensity: 1.5 }),
   orange: new THREE.MeshStandardMaterial({ color: ORANGE, metalness: .35, roughness: .32, emissive: 0x7a3f00, emissiveIntensity: .45, envMapIntensity: 1.1 }),
   white: new THREE.MeshStandardMaterial({ color: WHITE, metalness: .1, roughness: .4, envMapIntensity: .9 }),
   dark: new THREE.MeshStandardMaterial({ color: DARK, metalness: .7, roughness: .25 }),
-  glass: new THREE.MeshPhysicalMaterial({ color: 0x4a5bd0, metalness: .9, roughness: .06, clearcoat: 1, envMapIntensity: 1.6 }),
+  glass: new THREE.MeshStandardMaterial({ color: 0x4a5bd0, metalness: .9, roughness: .08, envMapIntensity: 1.6 }),
   warm: new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xffb540, emissiveIntensity: 1.2 }),
   ground: new THREE.MeshStandardMaterial({ color: 0x14173a, metalness: .6, roughness: .45 }),
 });
@@ -33,7 +33,7 @@ function shieldShape(k = 1) {
   s.lineTo(-1.1 * k, 1.1 * k); s.bezierCurveTo(-.95 * k, 1.1 * k, -.5 * k, 1.15 * k, 0, 1.3 * k);
   return s;
 }
-const extrude = (shape, depth, bevel = .06) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 5, curveSegments: 40 }); g.center(); return g; };
+const extrude = (shape, depth, bevel = .06) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 24 }); g.center(); return g; };
 const mesh = (g, m) => { const o = new THREE.Mesh(g, m); return o; };
 
 function buildShield(M, root, anim, camera, canvas) {
@@ -41,7 +41,7 @@ function buildShield(M, root, anim, camera, canvas) {
   const rim = mesh(extrude(shieldShape(.82), .12, .03), M.orange); rim.position.z = .27; root.add(rim);
   const inner = mesh(extrude(shieldShape(.7), .08, .02), M.navy); inner.position.z = .33; root.add(inner);
   const path = new THREE.CatmullRomCurve3([new THREE.Vector3(-.5, -.02, 0), new THREE.Vector3(-.14, -.42, 0), new THREE.Vector3(.55, .46, 0)]);
-  const tick = mesh(new THREE.TubeGeometry(path, 24, .12, 14, false), M.white); tick.position.set(0, .05, .46); root.add(tick);
+  const tick = mesh(new THREE.TubeGeometry(path, 20, .12, 10, false), M.white); tick.position.set(0, .05, .46); root.add(tick);
   [path.getPoint(0), path.getPoint(1)].forEach((p) => { const s = mesh(new THREE.SphereGeometry(.12, 16, 16), M.white); s.position.set(p.x, p.y + .05, .46); root.add(s); });
   // 24 şirket = 24 yörünge kartı (logo dokulu, her zaman kameraya bakar)
   const orbit = new THREE.Group(); root.add(orbit);
@@ -49,7 +49,7 @@ function buildShield(M, root, anim, camera, canvas) {
   const cardG = new THREE.PlaneGeometry(.76, .49);
   const mkTex = (name, src) => {
     const c = document.createElement('canvas'); c.width = 312; c.height = 200; const g = c.getContext('2d');
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 2;
     const draw = (img) => {
       g.clearRect(0, 0, 312, 200); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(4, 4, 304, 192, 34); g.fill();
       g.lineWidth = 6; g.strokeStyle = '#f29100'; g.stroke();
@@ -69,7 +69,7 @@ function buildShield(M, root, anim, camera, canvas) {
     const card = mesh(cardG, new THREE.MeshBasicMaterial({ map: mkTex(nm, src), transparent: true, toneMapped: false, side: THREE.DoubleSide }));
     card.position.set(Math.cos(a) * 3.1, 0, Math.sin(a) * 3.1); orbit.add(card); chips.push(card);
   }
-  const ring = mesh(new THREE.TorusGeometry(3.1, .01, 8, 160), M.orange); ring.rotation.x = Math.PI / 2; orbit.add(ring);
+  const ring = mesh(new THREE.TorusGeometry(3.1, .01, 6, 120), M.orange); ring.rotation.x = Math.PI / 2; orbit.add(ring);
   orbit.rotation.x = .28;
   anim.push((t) => { orbit.rotation.y = t * .18; chips.forEach((c) => c.quaternion.copy(c.parent.quaternion).invert().multiply(camera.quaternion)); });
   return { fit: 7.2 };
@@ -150,7 +150,7 @@ function buildCar(M, root, anim, withShield) {
 export function initScene(canvas) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: (devicePixelRatio || 1) < 1.5, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
   const mobile = matchMedia('(max-width: 880px)').matches;
   renderer.setClearAlpha(0); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene(); scene.environment = makeEnv(renderer);
@@ -166,7 +166,7 @@ export function initScene(canvas) {
   const info = kind === 'house' ? buildHouse(M, root, anim) : kind === 'building' ? buildBuilding(M, root, anim) : kind === 'car' ? buildCar(M, root, anim, false) : kind === 'carshield' ? buildCar(M, root, anim, true) : buildShield(M, root, anim, camera, canvas);
 
   // parçacıklar
-  const N = mobile ? 260 : 700; const pos = new Float32Array(N * 3);
+  const N = mobile ? 140 : 380; const pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) { const r = 4 + Math.random() * 7, a = Math.random() * 6.283, b = Math.acos(2 * Math.random() - 1); pos[i * 3] = r * Math.sin(b) * Math.cos(a); pos[i * 3 + 1] = r * Math.cos(b) * .7; pos[i * 3 + 2] = r * Math.sin(b) * Math.sin(a) - 2; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffc46b, size: .035, transparent: true, opacity: .75, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
@@ -175,10 +175,10 @@ export function initScene(canvas) {
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 }; let progress = 0, sp = 0;
   addEventListener('pointermove', (e) => { mouse.x = (e.clientX / innerWidth - .5) * 2; mouse.y = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
 
-  let W = 0, H = 0;
+  let W = 0, H = 0; let dprCap = mobile ? 1.25 : 1.5;
   function resize() {
     const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.8)); renderer.setSize(W, H, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); renderer.setSize(W, H, false);
     camera.aspect = W / H; camera.updateProjectionMatrix();
     const wide = W / H > 1.05; const fit = info.fit;
     const dist = (fit / 2) / Math.tan((camera.fov * Math.PI / 180) / 2) * (wide ? 1.15 : 1.0) / Math.min(1, wide ? 1 : camera.aspect * 1.25);
@@ -188,9 +188,12 @@ export function initScene(canvas) {
   }
   new ResizeObserver(resize).observe(canvas); resize();
 
-  const clock = new THREE.Clock(); let visible = true, raf = 0;
-  function frame() {
-    raf = 0; const t = clock.getElapsedTime();
+  const clock = new THREE.Clock(); let visible = true, raf = 0; let last = 0, slow = 0, seen = 0;
+  const capture = location.hash === '#capture';
+  function frame(now) {
+    raf = 0; const t = capture ? (window.__t || 0) : clock.getElapsedTime();
+    /* yavaş cihazda çözünürlüğü kademeli düşür (akıcılık > keskinlik) */
+    if (!capture && now && last) { const dt = now - last; if (dt < 200) { seen++; if (seen > 20) { slow = dt > 26 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12 && dprCap > .7) { dprCap = Math.max(.7, dprCap - .25); slow = 0; resize(); } } } } last = now || 0;
     mouse.sx += (mouse.x - mouse.sx) * .05; mouse.sy += (mouse.y - mouse.sy) * .05; sp += (progress - sp) * .08;
     anim.forEach((f) => f(t));
     stage.rotation.y = (reduced ? .3 : Math.sin(t * .4) * .3) + mouse.sx * .35 + sp * Math.PI * 1.4;
@@ -199,8 +202,9 @@ export function initScene(canvas) {
     stage.scale.setScalar(stage.scale.x);
     camera.position.y = .3 - sp * .6;
     renderer.render(scene, camera);
-    if (visible && !reduced) raf = requestAnimationFrame(frame);
+    if (visible && !reduced && !capture) raf = requestAnimationFrame(frame);
   }
+  window.__renderAt = (t) => { window.__t = t; frame(0); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: '100px' }).observe(canvas);
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible && !raf) raf = requestAnimationFrame(frame); });
   frame();

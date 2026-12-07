@@ -211,7 +211,7 @@ html.vt-ready .curtain{display:none}
 
 /* --- hızlı teklif paneli (ana sayfa hero) */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.quick{position:relative;z-index:3;width:min(560px,100%);margin-top:2rem;background:rgba(14,16,40,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:1.4rem 1.4rem 1.2rem;color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.quick{position:relative;z-index:3;width:min(560px,100%);margin-top:2rem;background:rgba(14,16,40,.9);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:1.4rem 1.4rem 1.2rem;color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .quick__t{font:700 1.3rem/1.2 var(--fd);margin:0 0 .3rem}.quick__l{margin:0 0 .9rem;color:rgba(255,255,255,.78);font-size:.95rem}
 .quick .seg{margin:0 0 1rem}.quick .seg label span{border-color:rgba(255,255,255,.35);color:#fff;padding:.5rem .95rem}
 .quick .seg input:checked+span{background:var(--orange);border-color:var(--orange);color:#1b1e3d}
